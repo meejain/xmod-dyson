@@ -1,0 +1,38 @@
+{
+  "variantName": "accordion-faq",
+  "baseBlock": "accordion",
+  "version": "1.0.0",
+  "created": "2026-07-03T06:15:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.dyson.co.za/products/vacuum-cleaners/cordless/v8-cyclone-cordless-vacuum",
+    "originPage": "Dyson V8 Cyclone cordless vacuum PDP",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "faq",
+    "imagePattern": "noimg"
+  },
+  "contentPattern": {
+    "structure": "collapsible title/content pairs (details/summary)",
+    "buttonCount": 0,
+    "imageCount": 0
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "FAQ question/answer lists",
+      "expandable product descriptions ('Full description', 'Discover more')",
+      "any collapsible title + body content"
+    ],
+    "notSuitableFor": [
+      "content that must always be visible",
+      "side-by-side comparison layouts"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/products/vacuum-cleaners/cordless/v8-cyclone-cordless-vacuum"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-03T06:15:00.000Z"
+  }
+}

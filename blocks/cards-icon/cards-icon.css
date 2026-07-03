@@ -1,0 +1,116 @@
+/*
+ * cards-icon block
+ * Source: Dyson South Africa homepage
+ *  - "Reasons to buy" icon set (light, 4-up cards): icon + h3 title + p description
+ *  - Contact methods (dark section): icon + linked text
+ * Values extracted via getComputedStyle from the source page.
+ */
+
+.cards-icon > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+/* Each item is a card/tile: icon on top, title + description below */
+.cards-icon > ul > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #2e2e2e;
+  background-color: var(--background-color);
+  text-align: left;
+}
+
+/* Icon image cell */
+.cards-icon .cards-icon-card-image {
+  line-height: 0;
+  margin-bottom: 8px;
+  align-self: flex-start;
+}
+
+.cards-icon .cards-icon-card-image img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Text cell */
+.cards-icon .cards-icon-card-body {
+  align-self: flex-start;
+  width: 100%;
+}
+
+.cards-icon .cards-icon-card-body h3 {
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.18px;
+  color: var(--heading-color);
+}
+
+.cards-icon .cards-icon-card-body p {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--heading-color);
+}
+
+/*
+ * Contact-methods variant (icon + linked text only, no h3).
+ * Source renders these on a dark (#242424) background with white icons/text.
+ * The whole block is treated as dark so it matches the source even when the
+ * surrounding section is not marked .section.dark.
+ */
+.cards-icon:not(:has(h3)) {
+  background-color: var(--dark-bg);
+  padding: 40px 0;
+}
+
+.cards-icon > ul > li:not(:has(h3)) {
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+.cards-icon > ul > li:not(:has(h3)) .cards-icon-card-image img {
+  width: 44px;
+  height: 44px;
+}
+
+.cards-icon > ul > li:not(:has(h3)) .cards-icon-card-body a {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22.4px;
+}
+
+/* White text/icons on the dark contact variant */
+.cards-icon:not(:has(h3)) .cards-icon-card-body a:any-link {
+  color: #fff;
+}
+
+/* Dark section: white text/icons inherited from .section.dark */
+main .section.dark .cards-icon > ul > li {
+  border-color: rgb(255 255 255 / 20%);
+}
+
+main .section.dark .cards-icon .cards-icon-card-body h3,
+main .section.dark .cards-icon .cards-icon-card-body p,
+main .section.dark .cards-icon .cards-icon-card-body a:any-link {
+  color: #fff;
+}
+
+/* Desktop: 4 columns across */
+@media (width >= 900px) {
+  .cards-icon > ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

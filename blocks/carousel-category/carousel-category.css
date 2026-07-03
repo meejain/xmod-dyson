@@ -1,0 +1,180 @@
+/* Block: carousel-category
+ * Horizontal category-tile scroller migrated from dyson.co.za homepage.
+ * Values extracted from source computed styles.
+ */
+
+.carousel-category {
+  position: relative;
+  background-color: #fff;
+  margin: 0;
+  padding: 40px 0;
+}
+
+.carousel-category .carousel-category-slides-container {
+  position: relative;
+}
+
+.carousel-category .carousel-category-slides,
+.carousel-category .carousel-category-slide-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Horizontal scroller of fixed-width tiles */
+.carousel-category .carousel-category-slides {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.carousel-category .carousel-category-slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* Individual category tile */
+.carousel-category .carousel-category-slide {
+  flex: 0 0 auto;
+  width: 140px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  position: relative;
+  scroll-snap-align: start;
+}
+
+/* Square product image tile */
+.carousel-category .carousel-category-slide .carousel-category-slide-image {
+  position: static;
+  width: 100%;
+}
+
+.carousel-category .carousel-category-slide .carousel-category-slide-image picture {
+  display: block;
+  position: static;
+  inset: auto;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.carousel-category .carousel-category-slide .carousel-category-slide-image img,
+.carousel-category .carousel-category-slide .carousel-category-slide-image picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Text label under the image */
+.carousel-category .carousel-category-slide .carousel-category-slide-content {
+  z-index: auto;
+  margin: 0;
+  padding: 0;
+  color: var(--link-color);
+  background-color: transparent;
+  position: static;
+  width: auto;
+}
+
+.carousel-category .carousel-category-slide .carousel-category-slide-content p {
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+  color: var(--link-color);
+  text-align: left;
+}
+
+.carousel-category .carousel-category-slide .carousel-category-slide-content a:any-link {
+  color: var(--link-color);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+  text-decoration: none;
+}
+
+.carousel-category .carousel-category-slide .carousel-category-slide-content a:hover {
+  color: var(--link-hover-color);
+}
+
+/* Source has no dot indicators -- paddle-only navigation */
+.carousel-category .carousel-category-slide-indicators,
+.carousel-category nav[aria-label='Carousel Slide Controls'] {
+  display: none;
+}
+
+/* Circular paddle navigation buttons */
+.carousel-category .carousel-category-navigation-buttons {
+  position: absolute;
+  top: 70px;
+  transform: translateY(-50%);
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Source hides the previous paddle while at the start of the scroller */
+.carousel-category:not([data-active-slide]) .carousel-category-navigation-buttons button.slide-prev,
+.carousel-category[data-active-slide='0'] .carousel-category-navigation-buttons button.slide-prev {
+  display: none;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.carousel-category .carousel-category-navigation-buttons button {
+  pointer-events: auto;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background-color: rgb(51 51 51 / 50%);
+  transition: background-color 0.2s;
+}
+
+.carousel-category .carousel-category-navigation-buttons button:hover,
+.carousel-category .carousel-category-navigation-buttons button:focus-visible {
+  background-color: rgb(51 51 51 / 75%);
+}
+
+/* Arrow glyph rendered from border, matching source paddle chevron */
+.carousel-category .carousel-category-navigation-buttons button::after {
+  display: block;
+  content: '';
+  border: 2px solid #fff;
+  border-bottom: 0;
+  border-left: 0;
+  height: 11px;
+  width: 11px;
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 3px);
+  transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.carousel-category .carousel-category-navigation-buttons button.slide-next::after {
+  transform: translate(-50%, -50%) rotate(45deg);
+  left: calc(50% - 3px);
+}
+
+@media (width >= 900px) {
+  .carousel-category .carousel-category-slide {
+    width: 199px;
+  }
+
+  .carousel-category .carousel-category-navigation-buttons {
+    top: 100px;
+  }
+}

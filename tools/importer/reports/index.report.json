@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "http://localhost:8100/",
+  "path": "index",
+  "timestamp": "2026-07-03T06:36:17.464Z",
+  "title": "Dyson South Africa | Official Site | Shop",
+  "template": "homepage",
+  "blocks": [
+    "hero-banner",
+    "hero-banner",
+    "hero-banner",
+    "carousel-category",
+    "cards-icon",
+    "cards-icon",
+    "cards-promo"
+  ]
+}

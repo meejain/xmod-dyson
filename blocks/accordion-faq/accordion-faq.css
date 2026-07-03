@@ -1,0 +1,143 @@
+/*
+ * Accordion (FAQ) Block
+ * Design migrated from Dyson V8 Cyclone PDP.
+ * Source patterns: .faqs-dropdown (FAQ) and .accordion-module__dropdown
+ * (Full description / Discover more). Values from source computed styles.
+ */
+
+.accordion-faq {
+  color: #333;
+}
+
+/* --- Accordion item (one collapsible row) --- */
+.accordion-faq details.accordion-faq-item {
+  border: 0;
+}
+
+/* --- Clickable header row (summary) --- */
+.accordion-faq details summary.accordion-faq-item-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-sizing: border-box;
+  padding: 24px 0;
+  border-bottom: 1px solid #ececec;
+  color: #333;
+  font-family: var(--heading-font-family, 'Dyson Futura', sans-serif);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: left;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s ease;
+}
+
+.accordion-faq details summary.accordion-faq-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-faq details summary.accordion-faq-item-label:hover {
+  color: var(--link-hover-color, #006bb4);
+}
+
+/* --- Expand / collapse chevron (down arrow, rotates 180deg when open) --- */
+.accordion-faq details summary.accordion-faq-item-label::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px 12px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31.656 18.657"><path fill="%23333333" d="M15.828 18.657L0 2.829 2.828 0l13 13 13-13 2.828 2.829-15.828 15.828z"/></svg>');
+  transition: transform 0.2s ease;
+}
+
+.accordion-faq details[open] summary.accordion-faq-item-label::after {
+  transform: rotate(180deg);
+}
+
+/* --- Expanded content panel --- */
+.accordion-faq details .accordion-faq-item-body {
+  padding: 20px 12px 24px 0;
+  color: #333;
+  font-family: var(--body-font-family, 'Dyson Futura', sans-serif);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.accordion-faq details .accordion-faq-item-body p {
+  margin: 0 0 0.8em;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.accordion-faq details .accordion-faq-item-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Content headings (used by the "Full description" variant) */
+.accordion-faq details .accordion-faq-item-body h3,
+.accordion-faq details .accordion-faq-item-body h4 {
+  margin: 0.8em 0 12px;
+  color: #333;
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.accordion-faq details .accordion-faq-item-body h4 {
+  font-size: 24px;
+}
+
+.accordion-faq details .accordion-faq-item-body ul,
+.accordion-faq details .accordion-faq-item-body ol {
+  margin: 0.8em 0;
+  padding-left: 20px;
+}
+
+.accordion-faq details .accordion-faq-item-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- Larger content typography for the "Full description" instance --- */
+@media (width >= 900px) {
+  .accordion-faq details .accordion-faq-item-body h4 {
+    font-size: 34px;
+    line-height: 1.3;
+  }
+}
+
+/* --- Dark / black theme variant (source: .accordion-module-black) --- */
+/* stylelint-disable no-descending-specificity */
+.section.dark .accordion-faq details summary.accordion-faq-item-label,
+.accordion-faq.black details summary.accordion-faq-item-label {
+  color: #fff;
+  border-bottom-color: rgb(255 255 255 / 25%);
+}
+
+.section.dark .accordion-faq details summary.accordion-faq-item-label:hover,
+.accordion-faq.black details summary.accordion-faq-item-label:hover {
+  color: #fff;
+}
+
+.section.dark .accordion-faq details summary.accordion-faq-item-label::after,
+.accordion-faq.black details summary.accordion-faq-item-label::after {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31.656 18.657"><path fill="%23ffffff" d="M15.828 18.657L0 2.829 2.828 0l13 13 13-13 2.828 2.829-15.828 15.828z"/></svg>');
+}
+
+.section.dark .accordion-faq details .accordion-faq-item-body,
+.section.dark .accordion-faq details .accordion-faq-item-body p,
+.section.dark .accordion-faq details .accordion-faq-item-body h3,
+.section.dark .accordion-faq details .accordion-faq-item-body h4,
+.accordion-faq.black details .accordion-faq-item-body,
+.accordion-faq.black details .accordion-faq-item-body p,
+.accordion-faq.black details .accordion-faq-item-body h3,
+.accordion-faq.black details .accordion-faq-item-body h4 {
+  color: #fff;
+}
+
+/* stylelint-enable no-descending-specificity */

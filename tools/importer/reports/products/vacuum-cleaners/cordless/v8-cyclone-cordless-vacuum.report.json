@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "url": "http://localhost:8099/products/vacuum-cleaners/cordless/v8-cyclone-cordless-vacuum.html",
+  "path": "products/vacuum-cleaners/cordless/v8-cyclone-cordless-vacuum",
+  "timestamp": "2026-07-03T07:33:37.807Z",
+  "title": "",
+  "template": "product-page",
+  "blocks": [
+    "product-hero",
+    "hero-banner",
+    "hero-banner",
+    "hero-banner",
+    "hero-banner",
+    "hero-banner",
+    "carousel-category",
+    "carousel-content",
+    "carousel-content",
+    "cards-icon",
+    "cards-icon",
+    "cards-product",
+    "accordion-faq",
+    "accordion-faq",
+    "accordion-faq",
+    "table-specs"
+  ]
+}

@@ -1,0 +1,46 @@
+/*
+ * Table Specs Block
+ * Product specification set: wrapping grid of label/value items.
+ * Values extracted from dyson.co.za V8 Cyclone PDP computed styles.
+ * Grey container background is provided by the section (.section.grey).
+ */
+
+.table-specs .spec-set {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.table-specs .spec-item {
+  padding: 30px 0 10px;
+  border-bottom: 1px solid #d5d5d5;
+}
+
+.table-specs .spec-label {
+  margin: 0 0 14px;
+  color: #000;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 19.6px;
+}
+
+.table-specs .spec-value {
+  margin: 0;
+  color: #000;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.table-specs .spec-label p,
+.table-specs .spec-value p {
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .table-specs .spec-set {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

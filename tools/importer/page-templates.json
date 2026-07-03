@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "projectType": "da"
+  },
+  "templates": [
+    {
+      "name": "homepage",
+      "urls": [
+        "https://www.dyson.co.za/"
+      ],
+      "representativeUrl": "https://www.dyson.co.za/",
+      "coverageGaps": [],
+      "description": "Dyson South Africa homepage with video hero banner, category cards carousel, reasons-to-buy icons, promotional static banners, disclaimers, and contact section",
+      "blocks": [
+        {
+          "name": "hero-banner",
+          "instances": [
+            "#scrollidmegadays2025homepagevideoherobanner section.rich-content-component",
+            "#scrollidhaircareairwrapceramicpinkhomepagestaticbanner section.rich-content-component",
+            "#scrollidhomepagepistonanimalds60static section.rich-content-component"
+          ]
+        },
+        {
+          "name": "carousel-category",
+          "instances": [
+            "#scrollidhomepagecategoriescards .sub-category-nav__wrapper"
+          ]
+        },
+        {
+          "name": "cards-icon",
+          "instances": [
+            "#scrollidreasonstobuy-allproductstop-june2020 .rtb-icon-set",
+            "#scrollidcontactusfooter .contact__methods"
+          ]
+        },
+        {
+          "name": "cards-promo",
+          "instances": [
+            "#scrollidpartialwidthhome .promos__list"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "scrollidcontactusfooter",
+          "name": "Contact us",
+          "selector": "#scrollidcontactusfooter",
+          "style": "dark",
+          "blocks": ["cards-icon"],
+          "defaultContent": ["#scrollidcontactusfooter .contact__title"]
+        }
+      ]
+    },
+    {
+      "name": "product-page",
+      "urls": [
+        "https://www.dyson.co.za/products/vacuum-cleaners/cordless/v8-cyclone-cordless-vacuum"
+      ],
+      "representativeUrl": "https://www.dyson.co.za/products/vacuum-cleaners/cordless/v8-cyclone-cordless-vacuum",
+      "coverageGaps": [],
+      "description": "Dyson product detail page (PDP) with product gallery + buybox, feature highlight carousel, reasons-to-buy icons, in-the-box accessories, animation/feature banners, key-technology carousels, hygienic bin banner, MyDyson app promo, FAQ accordion, and specifications table",
+      "blocks": [
+        {
+          "name": "product-hero",
+          "instances": [
+            "#maincontent .column.main > div.hero.hero--product-variant--perfect"
+          ]
+        },
+        {
+          "name": "hero-banner",
+          "instances": [
+            "#scrollidvacuumcleanerscordlesscycloneds20pdpanimation section.rich-content-component",
+            "#scrollidvacuumcleanerscordlesscycloneds20motorbarcleanerhead section.rich-content-component",
+            "#scrollidvacuumcleanerscordlesscycloneds20pdppowermodesanimation section.rich-content-component",
+            "#scrollidvacuumcleanerscordlesscycloneds20pdphygienicbin section.rich-content-component",
+            "#scrollidvacuumcleanerscordlesscycloneds20pdpmydyson section.rich-content-component"
+          ]
+        },
+        {
+          "name": "carousel-category",
+          "instances": [
+            "#scrollidvacuumcleanerscordlesscycloneds20pdpanchorlinks .sub-category-nav__wrapper"
+          ]
+        },
+        {
+          "name": "carousel-content",
+          "instances": [
+            "#scrollidvacuumcleanerscordlesscycloneds20pdpourkeycarousel .carousel",
+            "#scrollidvacuumcleanerscordlesscycloneds20engineeredcarousel .carousel"
+          ]
+        },
+        {
+          "name": "cards-icon",
+          "instances": [
+            "#scrollidreasonstobuy-allproductstop-june2020 .rtb-icon-set",
+            "#scrollidmydyson20vacuumcleanerscordlesspdp .promos__list"
+          ]
+        },
+        {
+          "name": "cards-product",
+          "instances": [
+            "#scrollidvacuumcleanerscordlesscycloneds20pdpinthebox .contents__body"
+          ]
+        },
+        {
+          "name": "accordion-faq",
+          "instances": [
+            "#scrollidvacuumcleanerscordlesscycloneds20pdpproductdescriptionaccordion",
+            "#scrollidvacuumcleanerscordlesscycloneds20motorbarpdpdiscoveraccordion",
+            "#scrollidvacuumcleanerscordlesscycloneds20pdpfaqs"
+          ]
+        },
+        {
+          "name": "table-specs",
+          "instances": [
+            "#maincontent .column.main > div.spec-container"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "specs",
+          "name": "Specifications",
+          "selector": "#maincontent .column.main > div.spec-container",
+          "style": "grey",
+          "blocks": ["table-specs"],
+          "defaultContent": []
+        }
+      ]
+    }
+  ]
+}

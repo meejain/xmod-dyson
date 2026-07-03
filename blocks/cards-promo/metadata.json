@@ -1,0 +1,40 @@
+{
+  "variantName": "cards-promo",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-07-02T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.dyson.co.za/",
+    "originPage": "Dyson South Africa homepage",
+    "blockPosition": "bottom"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "wide",
+    "purpose": "promo",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "linked image + bold title + short description per card",
+    "buttonCount": 0,
+    "imageCount": 4
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "promotional card lists with photographic images",
+      "image + title + description card grids linking to destinations"
+    ],
+    "notSuitableFor": [
+      "small-icon value proposition sets",
+      "full-width banners"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/index",
+      "/products/vacuum-cleaners/cordless/v8-cyclone-cordless-vacuum"
+    ],
+    "reuseCount": 2,
+    "lastUsed": "2026-07-03T06:15:00.000Z"
+  }
+}

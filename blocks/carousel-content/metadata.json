@@ -1,0 +1,37 @@
+{
+  "variantName": "carousel-content",
+  "baseBlock": "carousel",
+  "version": "1.0.0",
+  "created": "2026-07-03T06:15:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.dyson.co.za/products/vacuum-cleaners/cordless/v8-cyclone-cordless-vacuum",
+    "originPage": "Dyson V8 Cyclone cordless vacuum PDP",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "feature-storytelling",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "image + heading + paragraph per slide, prev/next controls",
+    "buttonCount": 0,
+    "imageCount": 3
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "content storytelling carousels where each slide has an image plus a heading and descriptive paragraph",
+      "'key technology' / 'engineered for' style feature slide sets"
+    ],
+    "notSuitableFor": [
+      "simple image + short label navigation tiles (use carousel-category)",
+      "single static image galleries"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/products/vacuum-cleaners/cordless/v8-cyclone-cordless-vacuum"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-03T06:15:00.000Z"
+  }
+}

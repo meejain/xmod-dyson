@@ -1,82 +1,303 @@
-/* header and nav layout */
+/* Dyson header — black bar, two rows (utility + main nav).
+   Values extracted from https://www.dyson.co.za/ computed styles. */
+
+/* The boilerplate sets a fixed `header { height: var(--nav-height) }` (64px),
+   but the Dyson header has two rows and is taller, so the sticky nav-wrapper
+   overhangs and overlaps the hero. Let the header size to its content. */
+header {
+  height: auto;
+}
+
 header .nav-wrapper {
-  background-color: var(--background-color);
+  background-color: #000;
   width: 100%;
-  z-index: 2;
-  position: fixed;
+  z-index: 20;
+  position: sticky;
+  top: 0;
 }
 
 header nav {
   box-sizing: border-box;
   display: grid;
-  grid-template:
-    'hamburger brand tools' var(--nav-height)
-    'sections sections sections' 1fr / auto 1fr auto;
+  grid-template-areas:
+    'hamburger brand tools'
+    'utility utility utility'
+    'sections sections sections';
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 0 24px;
+  gap: 0 16px;
   margin: auto;
-  max-width: 1248px;
-  height: var(--nav-height);
-  padding: 0 24px;
+  max-width: 1270px;
+  padding: 0 32px;
+  color: #fff;
   font-family: var(--body-font-family);
 }
 
-header nav[aria-expanded='true'] {
-  grid-template:
-    'hamburger brand' var(--nav-height)
-    'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
-  overflow-y: auto;
-  min-height: 100dvh;
-}
-
-@media (width >= 900px) {
-  header .nav-wrapper {
-    position: relative;
-  }
-
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
-    max-width: 1264px;
-    padding: 0 32px;
-  }
-
-  header nav[aria-expanded='true'] {
-    min-height: 0;
-    overflow: visible;
-  }
-}
-
-header nav p {
-  margin: 0;
-  line-height: 1;
-}
-
 header nav a:any-link {
-  color: currentcolor;
+  color: #fff;
+  text-decoration: none;
 }
 
-/* hamburger */
-header nav .nav-hamburger {
-  grid-area: hamburger;
-  height: 22px;
+header nav a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ---- Brand / logo ---- */
+header nav .nav-brand {
+  grid-area: brand;
+}
+
+header nav .nav-brand p {
+  margin: 0;
+}
+
+header nav .nav-brand img {
+  display: block;
+  width: 74px;
+  height: auto;
+}
+
+/* ---- Utility links (top-right) ---- */
+header nav .nav-utility {
+  grid-area: utility;
+}
+
+header nav .nav-utility ul {
+  list-style: none;
   display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  justify-content: flex-end;
+}
+
+header nav .nav-utility .default-content-wrapper {
+  margin: 0;
+}
+
+header nav .nav-utility a {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ---- Main nav (bottom-left) ---- */
+header nav .nav-sections {
+  grid-area: sections;
+}
+
+header nav .nav-sections ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header nav .nav-sections .default-content-wrapper {
+  margin: 0;
+}
+
+header nav .nav-sections .default-content-wrapper > ul {
+  display: flex;
+  gap: 28px;
   align-items: center;
 }
 
-header nav .nav-hamburger button {
-  height: 22px;
+header nav .nav-sections .default-content-wrapper > ul > li {
+  position: relative;
+  padding: 14px 0;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+/* Dropdown submenus */
+header nav .nav-sections .nav-drop > ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  flex-direction: column;
+  gap: 0;
+  background-color: #000;
+  padding: 8px 0;
+  z-index: 21;
+}
+
+header nav .nav-sections .nav-drop[aria-expanded='true'] > ul {
+  display: flex;
+}
+
+header nav .nav-sections .nav-drop > ul > li {
+  padding: 8px 20px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+header nav .nav-sections .nav-drop > ul > li:first-child {
+  display: none; /* first sublink duplicates the top-level label */
+}
+
+/* ---- Tools: search + cart ---- */
+header nav .nav-tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+header nav .nav-tools p {
   margin: 0;
+}
+
+header nav .nav-tools img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Search trigger (looks like a search box, opens the portal) */
+header nav .nav-search {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: #fff;
   border: 0;
-  border-radius: 0;
+  border-radius: 2px;
+  padding: 0 12px;
+  height: 40px;
+  min-width: 260px;
+  cursor: pointer;
+  font: inherit;
+  gap: 8px;
+}
+
+header nav .nav-search .nav-search-placeholder {
+  font-size: 15px;
+  color: #767676;
+}
+
+header nav .nav-search .nav-search-icon {
+  width: 18px;
+  height: 18px;
+  background: url('/icons/search.svg') center / contain no-repeat;
+  filter: invert(20%);
+  flex: 0 0 auto;
+}
+
+/* ---- Full-screen search portal ---- */
+.nav-search-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #000;
+  display: none;
+}
+
+.nav-search-portal[aria-hidden='false'] {
+  display: block;
+}
+
+.nav-search-portal-close {
+  position: absolute;
+  top: 32px;
+  right: 40px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-search-portal-close::before,
+.nav-search-portal-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 2px;
+  background: #fff;
+}
+
+.nav-search-portal-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.nav-search-portal-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.nav-search-portal-inner {
+  max-width: 1270px;
+  margin: 0 auto;
+  padding: 220px 40px 0;
+}
+
+.nav-search-portal-form {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #666;
+  padding-bottom: 12px;
+}
+
+.nav-search-portal-form input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 56px;
+  font-weight: 300;
+}
+
+.nav-search-portal-form input::placeholder {
+  color: #767676;
+  opacity: 1;
+}
+
+.nav-search-portal-submit {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: url('/icons/search.svg') center / 40px no-repeat;
+  filter: invert(60%);
+  cursor: pointer;
+}
+
+.nav-search-portal-label {
+  color: #767676;
+  font-size: 18px;
+  margin: 28px 0 8px;
+}
+
+.nav-search-portal-list {
+  list-style: none;
+  margin: 0;
   padding: 0;
-  background-color: var(--background-color);
-  color: inherit;
-  overflow: initial;
-  text-overflow: initial;
-  white-space: initial;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.nav-search-portal .nav-search-portal-list li {
+  padding: 12px 0;
+}
+
+.nav-search-portal .nav-search-portal-list a {
+  color: #fff;
+  text-decoration: underline;
+  font-size: 20px;
+  font-weight: 300;
+}
+
+/* ---- Hamburger (mobile only) ---- */
+header nav .nav-hamburger {
+  grid-area: hamburger;
+  display: none;
+}
+
+header nav .nav-hamburger button {
+  height: 40px;
+  width: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 header nav .nav-hamburger-icon,
@@ -85,188 +306,152 @@ header nav .nav-hamburger-icon::after {
   box-sizing: border-box;
   display: block;
   position: relative;
-  width: 20px;
+  width: 22px;
+  height: 2px;
+  background: #fff;
 }
 
 header nav .nav-hamburger-icon::before,
 header nav .nav-hamburger-icon::after {
   content: '';
   position: absolute;
-  background: currentcolor;
+  left: 0;
 }
 
-header nav[aria-expanded='false'] .nav-hamburger-icon,
-header nav[aria-expanded='false'] .nav-hamburger-icon::before,
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  height: 2px;
-  border-radius: 2px;
-  background: currentcolor;
-}
+header nav .nav-hamburger-icon::before { top: -7px; }
+header nav .nav-hamburger-icon::after { top: 7px; }
 
-header nav[aria-expanded='false'] .nav-hamburger-icon::before {
-  top: -6px;
-}
+/* ================= Mobile ================= */
+@media (width < 900px) {
+  header nav {
+    grid-template-areas:
+      'hamburger brand tools'
+      'utility utility utility'
+      'sections sections sections';
+    grid-template-columns: auto 1fr auto;
+    padding: 0 16px;
+    height: 56px;
+    align-content: start;
+  }
 
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  top: 6px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon {
-  height: 22px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::before,
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: 3px;
-  left: 1px;
-  transform: rotate(45deg);
-  transform-origin: 2px 1px;
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: unset;
-  bottom: 3px;
-  transform: rotate(-45deg);
-}
-
-@media (width >= 900px) {
   header nav .nav-hamburger {
-    display: none;
-    visibility: hidden;
-  }
-}
-
-/* brand */
-header .nav-brand {
-  grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
-  font-weight: 700;
-  line-height: 1;
-}
-
-header nav .nav-brand img {
-  width: 128px;
-  height: auto;
-}
-
-/* sections */
-header nav .nav-sections {
-  grid-area: sections;
-  flex: 1 1 auto;
-  display: none;
-  visibility: hidden;
-}
-
-header nav[aria-expanded='true'] .nav-sections {
-  display: block;
-  visibility: visible;
-  align-self: start;
-}
-
-header nav .nav-sections ul {
-  list-style: none;
-  padding-left: 0;
-  font-size: var(--body-font-size-s);
-}
-
-header nav .nav-sections ul > li {
-  font-weight: 500;
-}
-
-header nav .nav-sections ul > li > ul {
-  margin-top: 0;
-}
-
-header nav .nav-sections ul > li > ul > li {
-  font-weight: 400;
-}
-
-@media (width >= 900px) {
-  header nav .nav-sections {
     display: block;
-    visibility: visible;
-    white-space: nowrap;
   }
 
+  header nav .nav-brand {
+    text-align: center;
+  }
+
+  header nav .nav-search {
+    min-width: 0;
+    width: 160px;
+  }
+
+  /* Collapsed: only the top bar shows */
+  header nav[aria-expanded='false'] .nav-sections,
+  header nav[aria-expanded='false'] .nav-utility {
+    display: none;
+  }
+
+  /* Expanded: full black drawer below the top bar */
+  header nav[aria-expanded='true'] {
+    height: 100dvh;
+    overflow-y: auto;
+    background-color: #000;
+  }
+
+  header nav[aria-expanded='true'] .nav-utility,
   header nav[aria-expanded='true'] .nav-sections {
-    align-self: unset;
+    background-color: #000;
+    width: 100%;
   }
 
-  header nav .nav-sections .nav-drop {
-    position: relative;
-    padding-right: 16px;
-    cursor: pointer;
-  }
-
-  header nav .nav-sections .nav-drop::after {
-    content: '';
-    display: inline-block;
-    position: absolute;
-    top: 0.5em;
-    right: 2px;
-    transform: rotate(135deg);
-    width: 6px;
-    height: 6px;
-    border: 2px solid currentcolor;
-    border-radius: 0 1px 0 0;
-    border-width: 2px 2px 0 0;
-  }
-
-  header nav .nav-sections .nav-drop[aria-expanded='true']::after {
-    top: unset;
-    bottom: 0.5em;
-    transform: rotate(315deg);
-  }
-
-  header nav .nav-sections ul {
-    display: flex;
-    gap: 24px;
-    margin: 0;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li {
-    flex: 0 1 auto;
-    position: relative;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul {
-    display: none;
-    position: relative;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true'] > ul {
-    display: block;
-    position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
-    background-color: var(--light-color);
-    white-space: initial;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
+  header nav[aria-expanded='true'] .nav-utility ul,
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
     padding: 8px 0;
   }
+
+  header nav[aria-expanded='true'] .nav-utility ul > li,
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li {
+    width: 100%;
+    padding: 14px 4px;
+    border-bottom: 1px solid #333;
+  }
+
+  header nav .nav-sections .default-content-wrapper .nav-drop > ul {
+    position: static;
+    min-width: 0;
+    padding-left: 16px;
+  }
+
+  /* Hamburger morphs to a cross when the menu is open */
+  header nav .nav-hamburger-icon,
+  header nav .nav-hamburger-icon::before,
+  header nav .nav-hamburger-icon::after {
+    transition: transform 0.2s ease, background 0.2s ease, top 0.2s ease;
+  }
+
+  header nav[aria-expanded='true'] .nav-hamburger-icon {
+    background: transparent;
+  }
+
+  header nav[aria-expanded='true'] .nav-hamburger-icon::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  header nav[aria-expanded='true'] .nav-hamburger-icon::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
 }
 
-/* tools */
-header nav .nav-tools {
-  grid-area: tools;
+/* ================= Desktop ================= */
+@media (width >= 900px) {
+  header nav {
+    position: relative;
+    grid-template-areas:
+      'brand utility'
+      'sections tools';
+    grid-template-columns: auto 1fr;
+    row-gap: 0;
+    padding: 0 32px 12px;
+  }
+
+  /* Top row (logo + utility links) with padding so the divider below
+     has breathing room, matching the source. */
+  header nav .nav-brand {
+    align-self: center;
+    padding: 14px 0;
+  }
+
+  header nav .nav-utility {
+    position: relative;
+    align-self: center;
+    padding: 14px 0;
+  }
+
+  /* Divider line between the utility row and the main nav row,
+     full-bleed across the header (matches source #utility border-bottom). */
+  header nav .nav-utility::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 100vw;
+    transform: translateX(-50%);
+    border-bottom: 1px solid #333;
+  }
+
+  /* Main nav row gets top padding so links sit clear of the divider. */
+  header nav .nav-sections {
+    padding-top: 10px;
+  }
+
+  header nav .nav-tools {
+    padding-top: 10px;
+  }
 }

@@ -1,0 +1,233 @@
+/* Block: carousel-content
+ * Design migrated from Dyson V8 Cyclone PDP "Our key technology" / "Engineered" carousels.
+ * Values extracted from source computed styles.
+ *
+ * Layout: full-bleed background image (one slide visible), white heading + paragraph
+ * overlaid top-left within the 1270px content container. White circular prev/next
+ * arrows with dark chevrons flanking the edges, white slide-dot indicators centered
+ * at the bottom.
+ */
+
+/* Full-bleed: break the block out of the 1270px section container */
+.carousel-content-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.carousel-content {
+  position: relative;
+}
+
+.carousel-content .carousel-content-slides-container {
+  position: relative;
+}
+
+.carousel-content .carousel-content-slides,
+.carousel-content .carousel-content-slide-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel-content .carousel-content-slides {
+  display: flex;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  overflow: scroll clip;
+}
+
+.carousel-content .carousel-content-slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* Each slide: full width, one visible at a time.
+   Source image ratio ~2.853:1 (1920x673) -> use aspect ratio to size the slide. */
+.carousel-content .carousel-content-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  position: relative;
+  width: 100%;
+}
+
+/* Image cell: full-bleed background of the slide.
+   Establish the slide aspect ratio (source 1920x673 ~= 2.853:1) so the slide
+   reserves height before the lazy image loads — otherwise the carousel
+   collapses to 0 height and the (out-of-viewport) images never load. */
+.carousel-content .carousel-content-slide .carousel-content-slide-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 673;
+}
+
+.carousel-content .carousel-content-slide .carousel-content-slide-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-content .carousel-content-slide .carousel-content-slide-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text overlay cell: absolute, top-left, white text.
+   Constrained to the content container width so text starts at the 1270px gutter. */
+.carousel-content .carousel-content-slide .carousel-content-slide-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: var(--content-max-width, 1270px);
+  margin: 0 auto;
+  padding: 24px;
+  color: #fff;
+}
+
+.carousel-content .carousel-content-slide .carousel-content-slide-content > * {
+  max-width: 88%;
+}
+
+/* Heading (rcc heading_5): 24 / 400 / lh 32, white, tight tracking */
+.carousel-content .carousel-content-slide-content h3 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+  letter-spacing: -0.24px;
+}
+
+/* Paragraph (large_paragraph): 18 / 400 / lh 28, white */
+.carousel-content .carousel-content-slide-content p {
+  margin: 14px 0 0;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+/* superscript footnotes */
+.carousel-content .carousel-content-slide-content sup {
+  font-size: 60%;
+}
+
+/* Navigation arrows: white 48px circle, dark chevron, flanking the slide edges */
+.carousel-content .carousel-content-navigation-buttons {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.carousel-content .carousel-content-navigation-buttons button {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 0.2s;
+}
+
+.carousel-content .carousel-content-navigation-buttons button:hover,
+.carousel-content .carousel-content-navigation-buttons button:focus-visible {
+  background-color: #f0f0f0;
+}
+
+/* chevron drawn with a rotated border, colored #333 to match source svg fill */
+.carousel-content .carousel-content-navigation-buttons button::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 2px);
+  width: 10px;
+  height: 10px;
+  border: 2px solid #333;
+  border-bottom: 0;
+  border-left: 0;
+  transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.carousel-content .carousel-content-navigation-buttons button.slide-next::after {
+  left: calc(50% - 2px);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Slide-dot indicators: absolute, centered along the bottom edge of the image
+   (matches source), white dots. Inactive = 8px dot; active = 16px circle. */
+.carousel-content .carousel-content-slide-indicators {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+.carousel-content .carousel-content-slide-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.carousel-content .carousel-content-slide-indicator button {
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 50%);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.carousel-content .carousel-content-slide-indicator button:hover,
+.carousel-content .carousel-content-slide-indicator button:focus-visible {
+  background-color: rgb(255 255 255 / 80%);
+}
+
+.carousel-content .carousel-content-slide-indicator button:disabled {
+  width: 16px;
+  height: 16px;
+  background-color: #fff;
+}
+
+/* Desktop: overlay text aligns to the content container gutter (matches source 1270px, ~48px top) */
+@media (width >= 900px) {
+  .carousel-content .carousel-content-slide .carousel-content-slide-content {
+    padding: 48px 32px;
+  }
+
+  /* Source text column is 4/12 (~33%) of the 1270px container */
+  .carousel-content .carousel-content-slide .carousel-content-slide-content > * {
+    max-width: 34%;
+  }
+}

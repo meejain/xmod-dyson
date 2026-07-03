@@ -1,0 +1,11 @@
+{
+  "sites": {
+    "xmod-dyson": {
+      "previewOrg": "meejain",
+      "previewSite": "xmod-dyson",
+      "contentHostUrl": "https://content.da.live/meejain/xmod-dyson/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  },
+  "type": "da"
+}

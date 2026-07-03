@@ -1,0 +1,203 @@
+/* Block: hero-banner -- full-bleed background media with overlaid text.
+   Values extracted from https://www.dyson.co.za/ computed styles. */
+
+/* Break the block out of the centered section column so the media is full-bleed. */
+.hero-banner-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.section:has(.hero-banner) {
+  margin: 0;
+}
+
+.hero-banner {
+  position: relative;
+  display: block;
+  color: #fff;
+  text-align: left;
+  overflow: hidden;
+}
+
+/* ---- Background media layer ---- */
+.hero-banner .hero-banner-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-banner .hero-banner-media > div {
+  height: 100%;
+}
+
+.hero-banner picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-banner .hero-banner-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Background video layer: covers the media area, sits above the poster image. */
+.hero-banner .hero-banner-media .hero-banner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Establish the banner aspect ratio so the overlay has height even before
+   the image dictates it. Source: 1440x617 (~2.33:1). */
+.hero-banner::before {
+  content: '';
+  display: block;
+  width: 100%;
+  aspect-ratio: 1440 / 617;
+}
+
+/* ---- Overlaid text layer ---- */
+.hero-banner .hero-banner-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: 48px 0;
+}
+
+.hero-banner .hero-banner-content > div {
+  width: 100%;
+  max-width: var(--content-max-width, 1270px);
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  /* Match the header nav inner padding so hero text aligns with the logo/nav. */
+  padding: 0 32px;
+}
+
+/* Constrain the text column width (source text-width 4-5 of 12 columns). */
+.hero-banner .hero-banner-content h1,
+.hero-banner .hero-banner-content h2,
+.hero-banner .hero-banner-content h3,
+.hero-banner .hero-banner-content h4,
+.hero-banner .hero-banner-content h5,
+.hero-banner .hero-banner-content h6,
+.hero-banner .hero-banner-content p {
+  max-width: 530px;
+}
+
+/* ---- Typography (from source computed styles) ---- */
+.hero-banner .hero-banner-content h1,
+.hero-banner .hero-banner-content h2 {
+  margin: 10px 0;
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 1.22;
+  letter-spacing: -0.36px;
+  color: #fff;
+}
+
+.hero-banner .hero-banner-content h5 {
+  margin: 10px 0;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.2px;
+  color: #fff;
+}
+
+.hero-banner .hero-banner-content p {
+  margin: 14.4px 0 8px;
+  font-size: 18px;
+  line-height: 28px;
+  color: #fff;
+}
+
+/* CTA paragraph gets extra top spacing before the button. */
+.hero-banner .hero-banner-content p.button-container {
+  margin-top: 24px;
+}
+
+/* The global a.button style (green, square, 20px 23px, weight 500) applies. */
+.hero-banner .hero-banner-content a.button:any-link {
+  font-size: 18px;
+}
+
+/* Instance 3: logo image sits above the heading inside a wrapping <p>. */
+.hero-banner .hero-banner-content p:has(> picture) {
+  margin: 0 0 4px;
+}
+
+/* Instance 3 logo wordmark. Source renders ~161x52 (3:1). The box matches
+   the source footprint; contain keeps the delivered asset in proportion. */
+.hero-banner .hero-banner-content p picture,
+.hero-banner .hero-banner-content p img {
+  display: block;
+  width: 100%;
+  height: 52px;
+  max-width: 200px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* ---- Light theme (light background media -> dark text) ---- */
+.hero-banner.light {
+  color: var(--heading-color, #333);
+}
+
+.hero-banner.light .hero-banner-content h1,
+.hero-banner.light .hero-banner-content h2,
+.hero-banner.light .hero-banner-content h3,
+.hero-banner.light .hero-banner-content h4,
+.hero-banner.light .hero-banner-content h5,
+.hero-banner.light .hero-banner-content h6 {
+  color: var(--heading-color, #333);
+}
+
+.hero-banner.light .hero-banner-content p {
+  color: var(--text-color, #666);
+}
+
+/* ---- No image fallback ---- */
+.hero-banner.no-image {
+  color: var(--heading-color, #333);
+}
+
+.hero-banner.no-image::before {
+  display: none;
+}
+
+.hero-banner.no-image .hero-banner-content {
+  position: static;
+}
+
+.hero-banner.no-image .hero-banner-content h1,
+.hero-banner.no-image .hero-banner-content h2,
+.hero-banner.no-image .hero-banner-content h5 {
+  color: var(--heading-color, #333);
+}
+
+.hero-banner.no-image .hero-banner-content p {
+  color: var(--text-color, #666);
+}
+
+/* ---- Responsive ---- */
+@media (width >= 900px) {
+  .hero-banner .hero-banner-content {
+    padding: 48px 32px;
+  }
+
+  .hero-banner .hero-banner-content h1,
+  .hero-banner .hero-banner-content h2 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}

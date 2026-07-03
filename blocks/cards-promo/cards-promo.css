@@ -1,0 +1,101 @@
+/* Block: cards-promo -- CSS extracted from source computed styles (dyson.co.za promos__list) */
+
+.cards-promo {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.cards-promo > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px 30px;
+}
+
+.cards-promo > ul > li {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+}
+
+/* Image / thumbnail: source renders a square 1:1 linked thumbnail */
+.cards-promo .cards-promo-card-image {
+  margin: 0;
+  line-height: 0;
+}
+
+.cards-promo .cards-promo-card-image p {
+  margin: 0;
+  line-height: 0;
+}
+
+.cards-promo .cards-promo-card-image a {
+  display: block;
+}
+
+.cards-promo .cards-promo-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Body: bold title (strong, 16px/700) + one-line description (16px/300), color #333 */
+.cards-promo .cards-promo-card-body {
+  margin: 0;
+  padding: 16px 0 0;
+  color: var(--link-color);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+  text-align: left;
+}
+
+.cards-promo .cards-promo-card-body p {
+  margin: 0;
+  color: var(--link-color);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+}
+
+.cards-promo .cards-promo-card-body strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--link-color);
+}
+
+/* strong is block-level and breaks the line; suppress the authored <br> */
+.cards-promo .cards-promo-card-body p br {
+  display: none;
+}
+
+@media (width >= 900px) {
+  .cards-promo > ul {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 0;
+  }
+}
+
+/* Disclaimers: the small-print footnotes are default content following the
+   promo cards in the same section. On the source they sit in their own band
+   with 45px top/bottom padding and small 16px grey text. */
+.section:has(.cards-promo) .default-content-wrapper {
+  padding: 45px 0;
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 22.4px;
+}
+
+.section:has(.cards-promo) .default-content-wrapper p {
+  margin: 16px 0;
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 22.4px;
+}

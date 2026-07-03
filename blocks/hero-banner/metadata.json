@@ -1,0 +1,41 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "version": "1.0.0",
+  "created": "2026-07-02T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.dyson.co.za/",
+    "originPage": "Dyson South Africa homepage",
+    "blockPosition": "top"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "spacious",
+    "purpose": "hero",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "background image + heading + subheading + CTA",
+    "buttonCount": 1,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "full-width campaign hero banners",
+      "full-width promotional product banners with overlaid text and a single CTA",
+      "homepage and landing page top banners"
+    ],
+    "notSuitableFor": [
+      "multi-column feature layouts",
+      "repeating card grids"
+    ]
+  },
+  "usage": {
+    "pagesUsing": [
+      "/index",
+      "/products/vacuum-cleaners/cordless/v8-cyclone-cordless-vacuum"
+    ],
+    "reuseCount": 4,
+    "lastUsed": "2026-07-03T06:15:00.000Z"
+  }
+}

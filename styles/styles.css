@@ -312,6 +312,12 @@ main > .section:first-of-type {
   margin-top: 0;
 }
 
+/* Empty sections (e.g. a trailing blank content div) should take no space */
+main > .section:empty {
+  display: none;
+  margin: 0;
+}
+
 @media (width >= 900px) {
   main > .section > div {
     padding: 0 32px;

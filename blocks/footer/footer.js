@@ -23,10 +23,25 @@ export default async function decorate(block) {
   if (columnsSection) columnsSection.classList.add('footer-columns');
   if (legalSection) legalSection.classList.add('footer-legal');
 
-  // Each column heading toggles its list on mobile (accordion).
+  // The columns arrive as a flat list of <h2> + <ul> pairs inside a single
+  // content wrapper. Group each heading with its list into its own column so
+  // the grid has one item per column.
   if (columnsSection) {
-    columnsSection.querySelectorAll(':scope > div').forEach((col) => {
-      col.classList.add('footer-column');
+    const source = columnsSection.querySelector('.default-content-wrapper') || columnsSection;
+    let currentCol = null;
+    [...source.children].forEach((el) => {
+      if (el.tagName === 'H2') {
+        currentCol = document.createElement('div');
+        currentCol.classList.add('footer-column');
+        columnsSection.append(currentCol);
+      }
+      if (currentCol) currentCol.append(el);
+    });
+    // Drop the now-empty source wrapper if it was a separate element.
+    if (source !== columnsSection) source.remove();
+
+    // Each column heading toggles its list on mobile (accordion).
+    columnsSection.querySelectorAll(':scope > .footer-column').forEach((col) => {
       const heading = col.querySelector('h2');
       const list = col.querySelector('ul');
       if (heading && list) {
